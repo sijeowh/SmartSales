@@ -10,7 +10,25 @@ st.set_page_config(
     layout="wide"
 )
 
-DATA = Path(__file__).parent / "dashboard_data"
+BASE_DIR = Path(__file__).resolve().parent
+DATA = BASE_DIR / "dashboard_data"
+
+st.write("Application directory:", str(BASE_DIR))
+st.write("Data directory:", str(DATA))
+st.write("Data folder exists:", DATA.exists())
+
+st.write("Available CSV files:")
+
+csv_files = [
+    str(f.relative_to(BASE_DIR))
+    for f in BASE_DIR.rglob("*.csv")
+]
+
+st.write(csv_files)
+
+if not (DATA / "historical_sales.csv").exists():
+    st.error("Historical sales CSV file not found.")
+    st.stop()
 
 @st.cache_data
 def load_data():
